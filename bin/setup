@@ -1,0 +1,21 @@
+#!/usr/bin/env ruby
+require "rbconfig"
+
+APP_ROOT = File.expand_path("..", __dir__)
+
+Dir.chdir(APP_ROOT) do
+  puts "== Installing gems =="
+  system("bundle check") || system("bundle install") || abort("bundle install failed")
+
+  puts "== Preparing the database =="
+  system(RbConfig.ruby, "bin/rails", "db:prepare") || abort("db:prepare failed")
+
+  puts "== Loading demo data =="
+  system(RbConfig.ruby, "bin/rails", "db:seed") || abort("db:seed failed")
+end
+
+puts
+puts "Setup complete."
+puts "Start the app with:  bundle exec rails server"
+puts "Then open:           http://localhost:3000"
+puts "Log in with:         officer@robotics.test / password"

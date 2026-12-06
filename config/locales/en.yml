@@ -1,0 +1,7 @@
+en:
+  activerecord:
+    attributes:
+      claim:
+        amount: "Amount"
+      organization:
+        balance: "Balance"

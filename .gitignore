@@ -1,0 +1,11 @@
+/.bundle
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+/storage/*
+!/storage/.keep
+/coverage
+/public/assets
+.env
+.DS_Store

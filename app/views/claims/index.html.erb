@@ -1,0 +1,31 @@
+<h1>Claims</h1>
+
+<p class="filters">
+  <%= link_to "All", claims_path %>
+  <% Claim.statuses.each_key do |status| %>
+    <%= link_to status.capitalize, claims_path(status: status) %>
+  <% end %>
+</p>
+
+<% if @claims.any? %>
+  <table>
+    <tr>
+      <th>Title</th>
+      <th>Amount</th>
+      <th>Member</th>
+      <th>Status</th>
+    </tr>
+    <% @claims.each do |claim| %>
+      <tr>
+        <td><%= link_to claim.title, claim_path(claim) %></td>
+        <td><%= money(claim.amount) %></td>
+        <td><%= claim.user.name %></td>
+        <td><%= claim.status.capitalize %></td>
+      </tr>
+    <% end %>
+  </table>
+<% else %>
+  <p>No claims found.</p>
+<% end %>
+
+<p><%= link_to "New claim", new_claim_path, class: "button" %></p>

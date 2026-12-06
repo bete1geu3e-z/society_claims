@@ -1,0 +1,28 @@
+<p><%= link_to "Back to claims", claims_path %></p>
+
+<h1><%= @claim.title %></h1>
+
+<p>Amount: <strong><%= money(@claim.amount) %></strong></p>
+<p>Status: <%= @claim.status.capitalize %></p>
+<p>Member: <%= @claim.user.name %></p>
+
+<% if current_user.officer? && (@claim.submitted? || @claim.revised?) && @claim.user != current_user %>
+  <%= button_to "Approve", approve_claim_path(@claim), method: :post, class: "button green" %>
+  <%= button_to "Reject", reject_claim_path(@claim), method: :post, class: "button red" %>
+<% end %>
+
+<% if @claim.user == current_user && @claim.rejected? %>
+  <h2>Edit and resubmit</h2>
+
+  <%= form_with model: @claim, url: revise_claim_path(@claim), method: :patch, local: true do |f| %>
+    <p>
+      <%= f.label :title %>
+      <%= f.text_field :title, required: true %>
+    </p>
+    <p>
+      <%= f.label :amount, "Amount (HK$)" %>
+      <%= f.text_field :amount, required: true %>
+    </p>
+    <%= f.submit "Resubmit claim", class: "button" %>
+  <% end %>
+<% end %>
