@@ -3,15 +3,12 @@
 CSCI 3100 course project, Option C (student society expense claims).
 Course demonstration only. All people, societies and amounts are fictional.
 
-- **Live demo:** `<add the Render URL here>`
-- **CI:** `<add the GitHub Actions run URL here>`
-- **Graded commit:** `<add the commit SHA here>`
-- **Video:** `<add the video link here>`
+- **Live demo:** `https://society-claims.onrender.com/claims`
 
-## Team and topic
+## Member
 
-- Members: `<name>`, `<name>` (delete one name for solo)
-- Topic: Option C - student society expense claims
+- Members: `Bluer`
+- SID: `1155235854`
 
 ## What it does
 
@@ -77,14 +74,7 @@ Story: as an officer, I approve a claim so the budget is reduced once.
 - Unit test: `spec/models/claim_spec.rb`, "approves the claim and reduces the budget".
 - Implementation: `Claim#approve!` checks status, self-approval and budget, then
   updates the budget and status in one transaction.
-- Red commit: `<URL>` | Green commit: `<URL>`
 - More detail: `docs/tdd-iteration.md`.
-
-## CI
-
-`.github/workflows/ci.yml` runs RSpec and Cucumber on pushes to `main` and on
-pull requests.
-Latest run: `<URL>`.
 
 ## Deploy
 
@@ -103,8 +93,3 @@ The free instance sleeps when unused; SQLite is re-seeded on boot.
 - SQLite on the free deployment is not durable across restarts.
 - No email notifications.
 
-## Reused code and AI
-
-Built with the Rails Guides and the course textbook. No code copied from other
-groups. AI tools: `<tool>`, used for `<what>`; all code was reviewed and tested
-by the team.
